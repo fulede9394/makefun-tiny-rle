@@ -1,1 +1,4 @@
-({globSync:g,readFileSync:r,writeFileSync:w}=require('fs'));w((p=''+g('/input/*')).replace(/in/g,'out'),(''+r(p)).replace(/\d+\n|(.)\1*/g,(m,c)=>c?m.length+c:''))
+const {globSync:G,readFileSync:R,writeFileSync:W}=require('fs')
+let p=''+G('/input/*')
+let enc=(''+R(p)).replace(/\d+\n|(.)\1*/g,(m,c)=>c?m.length+c:'')
+W(p.replace(/in/g,'out'),enc)
